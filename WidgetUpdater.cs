@@ -1,5 +1,5 @@
 using Android.App;
-using Android.AppWidget;
+using Android.Appwidget;
 using Android.Content;
 using Android.Views;
 using Android.Widget;
