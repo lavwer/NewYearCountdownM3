@@ -1,48 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- Warm winter Material 3 fallback palette (API 24-30) -->
-  <color name="bg_window">#161922</color>
-  <color name="surface_card">#222634</color>
-  <color name="surface_card_soft">#2B3042</color>
-  <color name="accent_primary">#F2C879</color>
-  <color name="accent_on_primary">#2B1E05</color>
-  <color name="accent_tonal">#3E3422</color>
-  <color name="accent_on_tonal">#FCE5B2</color>
-  <color name="accent_secondary">#A6C8FF</color>
-  <color name="text_primary">#F6F3EC</color>
-  <color name="text_secondary">#BFC5D4</color>
-  <color name="progress_track">#383E52</color>
-  <color name="progress_fill">#F2C879</color>
-  <color name="outline_soft">#3B4258</color>
+  <!-- App base fallback (Material 3 Expressive Frosty Slate, API 24-30) -->
+  <color name="bg_window">#0E202B</color>
+  <color name="surface_card">#172F3D</color>
+  <color name="surface_card_soft">#1F3D4F</color>
+  <color name="accent_primary">#7ED4FF</color>
+  <color name="accent_on_primary">#072A3C</color>
+  <color name="accent_tonal">#22475C</color>
+  <color name="accent_on_tonal">#C9EDFF</color>
+  <color name="accent_secondary">#A4F6B4</color>
+  <color name="tip_bg">#A4F6B4</color>
+  <color name="tip_text">#0D3318</color>
+  <color name="text_primary">#F0F7FB</color>
+  <color name="text_secondary">#B0C8D6</color>
+  <color name="progress_track">#224356</color>
+  <color name="progress_fill">#7ED4FF</color>
+  <color name="outline_soft">#2E5368</color>
 
-  <!-- Palette 0: Material You fallback (matches warm winter on API < 31) -->
-  <color name="widget_you_bg">#222634</color>
-  <color name="widget_you_stroke">#3D455C</color>
-  <color name="widget_you_text_primary">#F6F3EC</color>
-  <color name="widget_you_text_secondary">#BFC5D4</color>
-  <color name="widget_you_accent">#F2C879</color>
+  <!-- Palette 0: Material You fallback (API 24-30) -->
+  <color name="widget_you_bg">#172F3D</color>
+  <color name="widget_you_stroke">#2E5368</color>
+  <color name="widget_you_badge_bg">#7ED4FF</color>
+  <color name="widget_you_badge_icon">#072A3C</color>
+  <color name="widget_you_text_primary">#F0F7FB</color>
+  <color name="widget_you_text_secondary">#B0C8D6</color>
+  <color name="widget_you_accent">#7ED4FF</color>
+  <color name="widget_you_pill_bg">#22475C</color>
+  <color name="widget_you_tip_bg">#22475C</color>
+  <color name="widget_you_tip_text">#D8F3FF</color>
 
-  <!-- Palette 1: Warm Winter -->
-  <color name="widget_warm_bg">#2C1E21</color>
-  <color name="widget_warm_stroke">#543A3D</color>
-  <color name="widget_warm_text_primary">#FFF1E6</color>
-  <color name="widget_warm_text_secondary">#DFC5BE</color>
-  <color name="widget_warm_accent">#F4B975</color>
+  <!-- Palette 1: Expressive Frosty Slate (from image_da1525.png) -->
+  <color name="widget_frost_bg">#142B38</color>
+  <color name="widget_frost_stroke">#2B4F63</color>
+  <color name="widget_frost_badge_bg">#7ED4FF</color>
+  <color name="widget_frost_badge_icon">#072A3C</color>
+  <color name="widget_frost_text_primary">#F2F8FC</color>
+  <color name="widget_frost_text_secondary">#A6C5D6</color>
+  <color name="widget_frost_accent">#7ED4FF</color>
+  <color name="widget_frost_pill_bg">#1F4154</color>
+  <color name="widget_frost_tip_bg">#1E3E50</color>
+  <color name="widget_frost_tip_text">#CBEFFF</color>
 
-  <!-- Palette 2: Night Forest -->
-  <color name="widget_forest_bg">#162620</color>
-  <color name="widget_forest_stroke">#2C473C</color>
-  <color name="widget_forest_text_primary">#ECF6F1</color>
-  <color name="widget_forest_text_secondary">#B5CFC3</color>
-  <color name="widget_forest_accent">#8CD8B8</color>
+  <!-- Palette 2: Cozy Cream & Fir (from image_da8ccc.jpg) -->
+  <color name="widget_cream_bg">#F7F4ED</color>
+  <color name="widget_cream_stroke">#D8D0C2</color>
+  <color name="widget_cream_badge_bg">#146636</color>
+  <color name="widget_cream_badge_icon">#F4F9F5</color>
+  <color name="widget_cream_text_primary">#1B241D</color>
+  <color name="widget_cream_text_secondary">#556358</color>
+  <color name="widget_cream_accent">#146636</color>
+  <color name="widget_cream_pill_bg">#FDE4DF</color>
+  <color name="widget_cream_tip_bg">#A4F6B4</color>
+  <color name="widget_cream_tip_text">#0D3318</color>
 
-  <!-- Palette 3: Snow Cream -->
-  <color name="widget_cream_bg">#F7F2E9</color>
-  <color name="widget_cream_stroke">#DFD6C7</color>
-  <color name="widget_cream_text_primary">#28231D</color>
-  <color name="widget_cream_text_secondary">#665C50</color>
-  <color name="widget_cream_accent">#B85C3E</color>
+  <!-- Palette 3: Mulled Wine & Cinnamon -->
+  <color name="widget_wine_bg">#2D181E</color>
+  <color name="widget_wine_stroke">#543039</color>
+  <color name="widget_wine_badge_bg">#F2B47E</color>
+  <color name="widget_wine_badge_icon">#331B07</color>
+  <color name="widget_wine_text_primary">#FFF3EB</color>
+  <color name="widget_wine_text_secondary">#DEC2B8</color>
+  <color name="widget_wine_accent">#F2B47E</color>
+  <color name="widget_wine_pill_bg">#46262E</color>
+  <color name="widget_wine_tip_bg">#46262E</color>
+  <color name="widget_wine_tip_text">#FFE2C6</color>
 
-  <color name="widget_progress_track">#44FFFFFF</color>
-  <color name="widget_progress_fill">#F2C879</color>
+  <color name="widget_progress_fill">#7ED4FF</color>
 </resources>

@@ -33,14 +33,15 @@ public class MainActivity : Activity
     private TextView? _txtCozyPhrase;
 
     private TextView? _chipPaletteYou;
-    private TextView? _chipPaletteWarm;
-    private TextView? _chipPaletteForest;
+    private TextView? _chipPaletteFrost;
     private TextView? _chipPaletteCream;
+    private TextView? _chipPaletteWine;
 
     private TextView? _chipSnowOff;
     private TextView? _chipSnowSoft;
     private TextView? _chipSnowCozy;
 
+    private CheckBox? _chkWidgetSnow;
     private CheckBox? _chkShowPhrase;
 
     protected override void OnCreate(Bundle? savedInstanceState)
@@ -64,27 +65,38 @@ public class MainActivity : Activity
         _txtCozyPhrase = FindViewById<TextView>(Resource.Id.txtCozyPhrase);
 
         _chipPaletteYou = FindViewById<TextView>(Resource.Id.chipPaletteYou);
-        _chipPaletteWarm = FindViewById<TextView>(Resource.Id.chipPaletteWarm);
-        _chipPaletteForest = FindViewById<TextView>(Resource.Id.chipPaletteForest);
+        _chipPaletteFrost = FindViewById<TextView>(Resource.Id.chipPaletteFrost);
         _chipPaletteCream = FindViewById<TextView>(Resource.Id.chipPaletteCream);
+        _chipPaletteWine = FindViewById<TextView>(Resource.Id.chipPaletteWine);
 
         _chipSnowOff = FindViewById<TextView>(Resource.Id.chipSnowOff);
         _chipSnowSoft = FindViewById<TextView>(Resource.Id.chipSnowSoft);
         _chipSnowCozy = FindViewById<TextView>(Resource.Id.chipSnowCozy);
 
+        _chkWidgetSnow = FindViewById<CheckBox>(Resource.Id.chkWidgetSnow);
         _chkShowPhrase = FindViewById<CheckBox>(Resource.Id.chkShowPhrase);
 
-        var btnAddCompact = FindViewById<Button>(Resource.Id.btnAddCompact);
-        var btnAddWide = FindViewById<Button>(Resource.Id.btnAddWide);
+        var btnAddCompact = FindViewById<LinearLayout>(Resource.Id.btnAddCompact);
+        var btnAddWide = FindViewById<LinearLayout>(Resource.Id.btnAddWide);
 
         BindChipClick(_chipPaletteYou, () => SelectPalette(ThemeHelper.PaletteYou));
-        BindChipClick(_chipPaletteWarm, () => SelectPalette(ThemeHelper.PaletteWarm));
-        BindChipClick(_chipPaletteForest, () => SelectPalette(ThemeHelper.PaletteForest));
+        BindChipClick(_chipPaletteFrost, () => SelectPalette(ThemeHelper.PaletteFrost));
         BindChipClick(_chipPaletteCream, () => SelectPalette(ThemeHelper.PaletteCream));
+        BindChipClick(_chipPaletteWine, () => SelectPalette(ThemeHelper.PaletteWine));
 
         BindChipClick(_chipSnowOff, () => SelectSnowLevel(ThemeHelper.SnowOff));
         BindChipClick(_chipSnowSoft, () => SelectSnowLevel(ThemeHelper.SnowSoft));
         BindChipClick(_chipSnowCozy, () => SelectSnowLevel(ThemeHelper.SnowCozy));
+
+        if (_chkWidgetSnow != null)
+        {
+            _chkWidgetSnow.Checked = ThemeHelper.GetWidgetSnow(this);
+            _chkWidgetSnow.CheckedChange += (_, e) =>
+            {
+                ThemeHelper.SetWidgetSnow(this, e.IsChecked);
+                WidgetUpdater.UpdateAllWidgets(this);
+            };
+        }
 
         if (_chkShowPhrase != null)
         {
@@ -208,28 +220,29 @@ public class MainActivity : Activity
 
     private void ApplyPaletteChips(int selected)
     {
-        StyleChip(_chipPaletteYou, selected == ThemeHelper.PaletteYou);
-        StyleChip(_chipPaletteWarm, selected == ThemeHelper.PaletteWarm);
-        StyleChip(_chipPaletteForest, selected == ThemeHelper.PaletteForest);
-        StyleChip(_chipPaletteCream, selected == ThemeHelper.PaletteCream);
+        StyleChip(_chipPaletteYou, "Material You", selected == ThemeHelper.PaletteYou);
+        StyleChip(_chipPaletteFrost, "Морозный", selected == ThemeHelper.PaletteFrost);
+        StyleChip(_chipPaletteCream, "Еловый крем", selected == ThemeHelper.PaletteCream);
+        StyleChip(_chipPaletteWine, "Глинтвейн", selected == ThemeHelper.PaletteWine);
     }
 
     private void ApplySnowChips(int selected)
     {
-        StyleChip(_chipSnowOff, selected == ThemeHelper.SnowOff);
-        StyleChip(_chipSnowSoft, selected == ThemeHelper.SnowSoft);
-        StyleChip(_chipSnowCozy, selected == ThemeHelper.SnowCozy);
+        StyleChip(_chipSnowOff, "Выкл", selected == ThemeHelper.SnowOff);
+        StyleChip(_chipSnowSoft, "Лёгкий", selected == ThemeHelper.SnowSoft);
+        StyleChip(_chipSnowCozy, "Снегопад", selected == ThemeHelper.SnowCozy);
     }
 
-    private void StyleChip(TextView? chip, bool isSelected)
+    private void StyleChip(TextView? chip, string baseLabel, bool isSelected)
     {
         if (chip == null) return;
+        chip.Text = isSelected ? $"✓ {baseLabel}" : baseLabel;
         chip.SetBackgroundResource(isSelected
             ? Resource.Drawable.bg_chip_selected
             : Resource.Drawable.bg_chip_unselected);
         chip.SetTextColor(ThemeHelper.GetColor(
             this,
-            isSelected ? Resource.Color.accent_on_primary : Resource.Color.text_primary));
+            isSelected ? Resource.Color.accent_on_tonal : Resource.Color.text_primary));
         chip.SetTypeface(null, isSelected ? TypefaceStyle.Bold : TypefaceStyle.Normal);
     }
 

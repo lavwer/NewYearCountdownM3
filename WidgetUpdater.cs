@@ -40,12 +40,19 @@ internal static class WidgetUpdater
     {
         var snapshot = CountdownHelper.GetSnapshot(DateTime.Now);
         var palette = ThemeHelper.ResolveWidgetPalette(context, ThemeHelper.GetPalette(context));
+        bool widgetSnow = ThemeHelper.GetWidgetSnow(context);
 
         var views = new RemoteViews(context.PackageName, Resource.Layout.widget_compact);
         views.SetInt(Resource.Id.widgetCompactRoot, "setBackgroundResource", palette.BackgroundResId);
+        views.SetInt(Resource.Id.widgetCompactBadge, "setBackgroundResource", palette.BadgeBgResId);
+        views.SetInt(Resource.Id.widgetCompactYear, "setBackgroundResource", palette.PillBgResId);
 
+        views.SetViewVisibility(
+            Resource.Id.widgetCompactSnowAnim,
+            widgetSnow ? ViewStates.Visible : ViewStates.Gone);
+
+        views.SetInt(Resource.Id.widgetCompactTree, "setColorFilter", palette.BadgeIconColor.ToArgb());
         views.SetInt(Resource.Id.widgetCompactSnowTop, "setColorFilter", palette.Accent.ToArgb());
-        views.SetInt(Resource.Id.widgetCompactTree, "setColorFilter", palette.Accent.ToArgb());
 
         if (snapshot.IsNewYearDay)
         {
@@ -76,16 +83,28 @@ internal static class WidgetUpdater
         var snapshot = CountdownHelper.GetSnapshot(DateTime.Now);
         var palette = ThemeHelper.ResolveWidgetPalette(context, ThemeHelper.GetPalette(context));
         bool showPhrase = ThemeHelper.GetShowPhrase(context);
+        bool widgetSnow = ThemeHelper.GetWidgetSnow(context);
 
         var views = new RemoteViews(context.PackageName, Resource.Layout.widget_wide);
         views.SetInt(Resource.Id.widgetWideRoot, "setBackgroundResource", palette.BackgroundResId);
+        views.SetInt(Resource.Id.widgetWideBadge, "setBackgroundResource", palette.BadgeBgResId);
+        views.SetInt(Resource.Id.widgetWideRefreshWrap, "setBackgroundResource", palette.PillBgResId);
+        views.SetInt(Resource.Id.widgetWideTipCard, "setBackgroundResource", palette.TipBgResId);
 
-        views.SetInt(Resource.Id.widgetWideIcon, "setColorFilter", palette.Accent.ToArgb());
+        views.SetViewVisibility(
+            Resource.Id.widgetWideSnowAnim,
+            widgetSnow ? ViewStates.Visible : ViewStates.Gone);
+
+        views.SetInt(Resource.Id.widgetWideIcon, "setColorFilter", palette.BadgeIconColor.ToArgb());
         views.SetInt(Resource.Id.widgetWideSnow, "setColorFilter", palette.Accent.ToArgb());
-        views.SetInt(Resource.Id.widgetWideRefresh, "setColorFilter", palette.TextSecondary.ToArgb());
+        views.SetInt(Resource.Id.widgetWideRefresh, "setColorFilter", palette.TextPrimary.ToArgb());
+        views.SetInt(Resource.Id.widgetWideTipIcon, "setColorFilter", palette.TipText.ToArgb());
 
         views.SetTextViewText(Resource.Id.widgetWideTitle, snapshot.Headline);
         views.SetTextColor(Resource.Id.widgetWideTitle, palette.TextPrimary);
+
+        views.SetTextViewText(Resource.Id.widgetWidePercent, $"Прогресс года: {snapshot.ProgressPercent:0.0}%");
+        views.SetTextColor(Resource.Id.widgetWidePercent, palette.TextSecondary);
 
         views.SetTextViewText(Resource.Id.widgetWideDays, snapshot.Days.ToString());
         views.SetTextViewText(Resource.Id.widgetWideHours, snapshot.Hours.ToString("00"));
@@ -106,23 +125,17 @@ internal static class WidgetUpdater
 
         if (showPhrase)
         {
-            views.SetViewVisibility(Resource.Id.widgetWideSubtitle, ViewStates.Visible);
-            views.SetTextViewText(
-                Resource.Id.widgetWideSubtitle,
-                $"{snapshot.ProgressPercent:0.0}% года · {snapshot.CozyPhrase}");
-            views.SetTextColor(Resource.Id.widgetWideSubtitle, palette.TextSecondary);
+            views.SetViewVisibility(Resource.Id.widgetWideTipCard, ViewStates.Visible);
+            views.SetTextViewText(Resource.Id.widgetWideSubtitle, snapshot.CozyPhrase);
+            views.SetTextColor(Resource.Id.widgetWideSubtitle, palette.TipText);
         }
         else
         {
-            views.SetViewVisibility(Resource.Id.widgetWideSubtitle, ViewStates.Visible);
-            views.SetTextViewText(
-                Resource.Id.widgetWideSubtitle,
-                $"Прогресс года: {snapshot.ProgressPercent:0.0}%");
-            views.SetTextColor(Resource.Id.widgetWideSubtitle, palette.TextSecondary);
+            views.SetViewVisibility(Resource.Id.widgetWideTipCard, ViewStates.Gone);
         }
 
         views.SetOnClickPendingIntent(Resource.Id.widgetWideRoot, CreateOpenAppPendingIntent(context, 200 + appWidgetId));
-        views.SetOnClickPendingIntent(Resource.Id.widgetWideRefresh, CreateRefreshPendingIntent(context, 300 + appWidgetId));
+        views.SetOnClickPendingIntent(Resource.Id.widgetWideRefreshWrap, CreateRefreshPendingIntent(context, 300 + appWidgetId));
 
         manager.UpdateAppWidget(appWidgetId, views);
     }
