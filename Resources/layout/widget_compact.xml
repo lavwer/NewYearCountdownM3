@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetCompactRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_you"
+    android:padding="14dp">
+
+  <ImageView
+      android:id="@+id/widgetCompactSnowTop"
+      android:layout_width="20dp"
+      android:layout_height="20dp"
+      android:layout_gravity="top|end"
+      android:alpha="0.85"
+      android:contentDescription="Снежинка"
+      android:src="@drawable/ic_snowflake" />
+
+  <ImageView
+      android:id="@+id/widgetCompactTree"
+      android:layout_width="18dp"
+      android:layout_height="18dp"
+      android:layout_gravity="top|start"
+      android:alpha="0.9"
+      android:contentDescription="Ёлочка"
+      android:src="@drawable/ic_tree" />
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center"
+      android:gravity="center"
+      android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/widgetCompactNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:text="0"
+        android:textColor="@color/widget_you_text_primary"
+        android:textSize="40sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widgetCompactLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="дней до Нового года"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textColor="@color/widget_you_text_secondary"
+        android:textSize="11sp" />
+  </LinearLayout>
+
+  <TextView
+      android:id="@+id/widgetCompactYear"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="bottom|center_horizontal"
+      android:text="2027"
+      android:textColor="@color/widget_you_accent"
+      android:textSize="12sp"
+      android:textStyle="bold" />
+
+</FrameLayout>

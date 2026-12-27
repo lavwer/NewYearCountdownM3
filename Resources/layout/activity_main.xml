@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_window">
+
+  <!-- Optimized falling snow background layer -->
+  <com.cozywinter.newyearcountdown.SnowView
+      android:id="@+id/snowView"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
+
+  <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:fillViewport="true"
+      android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="32dp">
+
+      <!-- Header -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:gravity="center_vertical"
+          android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:contentDescription="Ёлочка"
+            android:src="@drawable/ic_tree"
+            android:tint="@color/accent_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical">
+
+          <TextView
+              android:id="@+id/txtHeaderTitle"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Ожидание Нового года"
+              android:textColor="@color/text_primary"
+              android:textSize="22sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/txtHeaderSubtitle"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Уютный отсчёт до 2027"
+              android:textColor="@color/text_secondary"
+              android:textSize="13sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Main Countdown Card -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="20dp"
+          android:background="@drawable/bg_card_m3"
+          android:orientation="vertical"
+          android:padding="20dp">
+
+        <TextView
+            android:id="@+id/txtCountdownHeadline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="До Нового 2027 года"
+            android:textColor="@color/accent_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- 4 Tiles: Days, Hours, Minutes, Seconds -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+          <LinearLayout
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:layout_marginEnd="4dp"
+              android:background="@drawable/bg_card_soft"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:paddingTop="14dp"
+              android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/txtDays"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="0"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtDaysLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="дней"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+          </LinearLayout>
+
+          <LinearLayout
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:layout_marginLeft="4dp"
+              android:layout_marginRight="4dp"
+              android:background="@drawable/bg_card_soft"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:paddingTop="14dp"
+              android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/txtHours"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="00"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtHoursLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="часов"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+          </LinearLayout>
+
+          <LinearLayout
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:layout_marginLeft="4dp"
+              android:layout_marginRight="4dp"
+              android:background="@drawable/bg_card_soft"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:paddingTop="14dp"
+              android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/txtMinutes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="00"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtMinutesLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="минут"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+          </LinearLayout>
+
+          <LinearLayout
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:layout_marginStart="4dp"
+              android:background="@drawable/bg_card_soft"
+              android:gravity="center"
+              android:orientation="vertical"
+              android:paddingTop="14dp"
+              android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/txtSeconds"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="00"
+                android:textColor="@color/accent_primary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtSecondsLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="секунд"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+          </LinearLayout>
+        </LinearLayout>
+
+        <!-- Year Progress -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/txtProgressLabel"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:text="Прогресс года"
+              android:textColor="@color/text_secondary"
+              android:textSize="12sp" />
+
+          <TextView
+              android:id="@+id/txtProgressPercent"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="0%"
+              android:textColor="@color/text_primary"
+              android:textSize="12sp"
+              android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressYear"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="8dp"
+            android:max="1000"
+            android:progress="0"
+            android:progressDrawable="@drawable/bg_progress_year" />
+
+        <TextView
+            android:id="@+id/txtCozyPhrase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:text="Скоро мандарины, тёплый плед и огоньки"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+      </LinearLayout>
+
+      <!-- Widget Palette Card -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:background="@drawable/bg_card_m3"
+          android:orientation="vertical"
+          android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Стиль виджетов"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Палитра применяется ко всем виджетам на экране"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <!-- Row 1 of palette chips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/chipPaletteYou"
+              android:layout_width="0dp"
+              android:layout_height="44dp"
+              android:layout_weight="1"
+              android:layout_marginEnd="6dp"
+              android:background="@drawable/bg_chip_selected"
+              android:gravity="center"
+              android:text="Material You"
+              android:textColor="@color/accent_on_primary"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/chipPaletteWarm"
+              android:layout_width="0dp"
+              android:layout_height="44dp"
+              android:layout_weight="1"
+              android:layout_marginStart="6dp"
+              android:background="@drawable/bg_chip_unselected"
+              android:gravity="center"
+              android:text="Тёплый зимний"
+              android:textColor="@color/text_primary"
+              android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Row 2 of palette chips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/chipPaletteForest"
+              android:layout_width="0dp"
+              android:layout_height="44dp"
+              android:layout_weight="1"
+              android:layout_marginEnd="6dp"
+              android:background="@drawable/bg_chip_unselected"
+              android:gravity="center"
+              android:text="Ночной лес"
+              android:textColor="@color/text_primary"
+              android:textSize="13sp" />
+
+          <TextView
+              android:id="@+id/chipPaletteCream"
+              android:layout_width="0dp"
+              android:layout_height="44dp"
+              android:layout_weight="1"
+              android:layout_marginStart="6dp"
+              android:background="@drawable/bg_chip_unselected"
+              android:gravity="center"
+              android:text="Снежный крем"
+              android:textColor="@color/text_primary"
+              android:textSize="13sp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <!-- Snow Settings Card -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:background="@drawable/bg_card_m3"
+          android:orientation="vertical"
+          android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Снег на экране"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+          <TextView
+              android:id="@+id/chipSnowOff"
+              android:layout_width="0dp"
+              android:layout_height="40dp"
+              android:layout_weight="1"
+              android:layout_marginEnd="4dp"
+              android:background="@drawable/bg_chip_unselected"
+              android:gravity="center"
+              android:text="Выкл"
+              android:textColor="@color/text_primary"
+              android:textSize="13sp" />
+
+          <TextView
+              android:id="@+id/chipSnowSoft"
+              android:layout_width="0dp"
+              android:layout_height="40dp"
+              android:layout_weight="1"
+              android:layout_marginLeft="4dp"
+              android:layout_marginRight="4dp"
+              android:background="@drawable/bg_chip_selected"
+              android:gravity="center"
+              android:text="Лёгкий"
+              android:textColor="@color/accent_on_primary"
+              android:textSize="13sp"
+              android:textStyle="bold" />
+
+          <TextView
+              android:id="@+id/chipSnowCozy"
+              android:layout_width="0dp"
+              android:layout_height="40dp"
+              android:layout_weight="1"
+              android:layout_marginStart="4dp"
+              android:background="@drawable/bg_chip_unselected"
+              android:gravity="center"
+              android:text="Снегопад"
+              android:textColor="@color/text_primary"
+              android:textSize="13sp" />
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/chkShowPhrase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:checked="true"
+            android:text="Показывать уютную фразу в виджете 4×2"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+      </LinearLayout>
+
+      <!-- Add Widgets Card -->
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:background="@drawable/bg_card_m3"
+          android:orientation="vertical"
+          android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Добавить виджет на экран"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Без фоновой анимации — бережёт заряд батареи"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnAddCompact"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_button_primary"
+            android:stateListAnimator="@null"
+            android:text="Добавить компактный (2×2)"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_on_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnAddWide"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_button_tonal"
+            android:stateListAnimator="@null"
+            android:text="Добавить широкий (4×2)"
+            android:textAllCaps="false"
+            android:textColor="@color/accent_on_tonal"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtWidgetHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Если лаунчер не поддерживает кнопку, зажмите пустое место на рабочем столе → Виджеты → Новый год"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+      </LinearLayout>
+
+    </LinearLayout>
+  </ScrollView>
+</FrameLayout>

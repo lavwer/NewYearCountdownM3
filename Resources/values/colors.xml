@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Warm winter Material 3 fallback palette (API 24-30) -->
+  <color name="bg_window">#161922</color>
+  <color name="surface_card">#222634</color>
+  <color name="surface_card_soft">#2B3042</color>
+  <color name="accent_primary">#F2C879</color>
+  <color name="accent_on_primary">#2B1E05</color>
+  <color name="accent_tonal">#3E3422</color>
+  <color name="accent_on_tonal">#FCE5B2</color>
+  <color name="accent_secondary">#A6C8FF</color>
+  <color name="text_primary">#F6F3EC</color>
+  <color name="text_secondary">#BFC5D4</color>
+  <color name="progress_track">#383E52</color>
+  <color name="progress_fill">#F2C879</color>
+  <color name="outline_soft">#3B4258</color>
+
+  <!-- Palette 0: Material You fallback (matches warm winter on API < 31) -->
+  <color name="widget_you_bg">#222634</color>
+  <color name="widget_you_stroke">#3D455C</color>
+  <color name="widget_you_text_primary">#F6F3EC</color>
+  <color name="widget_you_text_secondary">#BFC5D4</color>
+  <color name="widget_you_accent">#F2C879</color>
+
+  <!-- Palette 1: Warm Winter -->
+  <color name="widget_warm_bg">#2C1E21</color>
+  <color name="widget_warm_stroke">#543A3D</color>
+  <color name="widget_warm_text_primary">#FFF1E6</color>
+  <color name="widget_warm_text_secondary">#DFC5BE</color>
+  <color name="widget_warm_accent">#F4B975</color>
+
+  <!-- Palette 2: Night Forest -->
+  <color name="widget_forest_bg">#162620</color>
+  <color name="widget_forest_stroke">#2C473C</color>
+  <color name="widget_forest_text_primary">#ECF6F1</color>
+  <color name="widget_forest_text_secondary">#B5CFC3</color>
+  <color name="widget_forest_accent">#8CD8B8</color>
+
+  <!-- Palette 3: Snow Cream -->
+  <color name="widget_cream_bg">#F7F2E9</color>
+  <color name="widget_cream_stroke">#DFD6C7</color>
+  <color name="widget_cream_text_primary">#28231D</color>
+  <color name="widget_cream_text_secondary">#665C50</color>
+  <color name="widget_cream_accent">#B85C3E</color>
+
+  <color name="widget_progress_track">#44FFFFFF</color>
+  <color name="widget_progress_fill">#F2C879</color>
+</resources>
