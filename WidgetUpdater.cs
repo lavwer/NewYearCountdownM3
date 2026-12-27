@@ -62,9 +62,9 @@ internal static class WidgetUpdater
             views.SetTextViewText(Resource.Id.widgetCompactYear, snapshot.TargetYear.ToString());
         }
 
-        views.SetTextColor(Resource.Id.widgetCompactNumber, palette.TextPrimary.ToArgb());
-        views.SetTextColor(Resource.Id.widgetCompactLabel, palette.TextSecondary.ToArgb());
-        views.SetTextColor(Resource.Id.widgetCompactYear, palette.Accent.ToArgb());
+        views.SetTextColor(Resource.Id.widgetCompactNumber, palette.TextPrimary);
+        views.SetTextColor(Resource.Id.widgetCompactLabel, palette.TextSecondary);
+        views.SetTextColor(Resource.Id.widgetCompactYear, palette.Accent);
 
         views.SetOnClickPendingIntent(Resource.Id.widgetCompactRoot, CreateOpenAppPendingIntent(context, 100 + appWidgetId));
 
@@ -85,7 +85,7 @@ internal static class WidgetUpdater
         views.SetInt(Resource.Id.widgetWideRefresh, "setColorFilter", palette.TextSecondary.ToArgb());
 
         views.SetTextViewText(Resource.Id.widgetWideTitle, snapshot.Headline);
-        views.SetTextColor(Resource.Id.widgetWideTitle, palette.TextPrimary.ToArgb());
+        views.SetTextColor(Resource.Id.widgetWideTitle, palette.TextPrimary);
 
         views.SetTextViewText(Resource.Id.widgetWideDays, snapshot.Days.ToString());
         views.SetTextViewText(Resource.Id.widgetWideHours, snapshot.Hours.ToString("00"));
@@ -95,15 +95,12 @@ internal static class WidgetUpdater
         views.SetTextViewText(Resource.Id.widgetWideHoursLabel, CountdownHelper.PluralHours(snapshot.Hours));
         views.SetTextViewText(Resource.Id.widgetWideMinutesLabel, CountdownHelper.PluralMinutes(snapshot.Minutes));
 
-        int primary = palette.TextPrimary.ToArgb();
-        int secondary = palette.TextSecondary.ToArgb();
-
-        views.SetTextColor(Resource.Id.widgetWideDays, primary);
-        views.SetTextColor(Resource.Id.widgetWideHours, primary);
-        views.SetTextColor(Resource.Id.widgetWideMinutes, primary);
-        views.SetTextColor(Resource.Id.widgetWideDaysLabel, secondary);
-        views.SetTextColor(Resource.Id.widgetWideHoursLabel, secondary);
-        views.SetTextColor(Resource.Id.widgetWideMinutesLabel, secondary);
+        views.SetTextColor(Resource.Id.widgetWideDays, palette.TextPrimary);
+        views.SetTextColor(Resource.Id.widgetWideHours, palette.TextPrimary);
+        views.SetTextColor(Resource.Id.widgetWideMinutes, palette.TextPrimary);
+        views.SetTextColor(Resource.Id.widgetWideDaysLabel, palette.TextSecondary);
+        views.SetTextColor(Resource.Id.widgetWideHoursLabel, palette.TextSecondary);
+        views.SetTextColor(Resource.Id.widgetWideMinutesLabel, palette.TextSecondary);
 
         views.SetProgressBar(Resource.Id.widgetWideProgress, 1000, snapshot.ProgressPermille, false);
 
@@ -113,7 +110,7 @@ internal static class WidgetUpdater
             views.SetTextViewText(
                 Resource.Id.widgetWideSubtitle,
                 $"{snapshot.ProgressPercent:0.0}% года · {snapshot.CozyPhrase}");
-            views.SetTextColor(Resource.Id.widgetWideSubtitle, secondary);
+            views.SetTextColor(Resource.Id.widgetWideSubtitle, palette.TextSecondary);
         }
         else
         {
@@ -121,7 +118,7 @@ internal static class WidgetUpdater
             views.SetTextViewText(
                 Resource.Id.widgetWideSubtitle,
                 $"Прогресс года: {snapshot.ProgressPercent:0.0}%");
-            views.SetTextColor(Resource.Id.widgetWideSubtitle, secondary);
+            views.SetTextColor(Resource.Id.widgetWideSubtitle, palette.TextSecondary);
         }
 
         views.SetOnClickPendingIntent(Resource.Id.widgetWideRoot, CreateOpenAppPendingIntent(context, 200 + appWidgetId));
