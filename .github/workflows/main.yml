@@ -50,25 +50,45 @@ jobs:
             fi
           fi
 
-      - name: Publish Release APK
+      - name: Generate release keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore release.keystore \
+            -alias nywidget \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass nywidget123 \
+            -keypass nywidget123 \
+            -dname "CN=NewYearM3, O=CozyWinter, C=US"
+
+      - name: Publish signed arm64 APK
         run: |
           dotnet publish NewYearCountdownM3.csproj \
             -f net10.0-android \
             -c Release \
+            -r android-arm64 \
             -p:AndroidPackageFormat=apk \
+            -p:PublishReadyToRun=false \
             -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -p:AndroidKeyStore=true \
+            -p:AndroidSigningKeyStore="$PWD/release.keystore" \
+            -p:AndroidSigningKeyAlias=nywidget \
+            -p:AndroidSigningKeyPass=nywidget123 \
+            -p:AndroidSigningStorePass=nywidget123 \
             -o ./publish
 
-      - name: Collect APK
+      - name: Collect single signed APK
         run: |
           mkdir -p ./artifact
-          find ./publish ./bin/Release/net10.0-android -name "*.apk" -type f -exec cp {} ./artifact/ \;
+          SIGNED_APK="$(find ./publish ./bin/Release/net10.0-android -name '*-Signed.apk' -type f | head -n 1)"
+          cp "$SIGNED_APK" ./artifact/NewYearCountdownM3.apk
           ls -lh ./artifact/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
           name: NewYearCountdownM3-apk
-          path: ./artifact/*.apk
+          path: ./artifact/NewYearCountdownM3.apk
           if-no-files-found: error
           retention-days: 30
