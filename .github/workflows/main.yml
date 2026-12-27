@@ -1,0 +1,74 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Release APK (.NET 10)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21 (Microsoft OpenJDK)
+        uses: actions/setup-java@v6
+        with:
+          distribution: microsoft
+          java-version: '21'
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install .NET for Android workload
+        run: dotnet workload install android
+
+      - name: Ensure Android SDK Platform 36 is installed
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK_ROOT/platforms/android-36" ]; then
+            SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+            if [ -n "$SDKMANAGER" ]; then
+              yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+              "$SDKMANAGER" "platforms;android-36" "platform-tools"
+            else
+              dotnet build -t:InstallAndroidDependencies -f net10.0-android \
+                -p:AndroidSdkDirectory="$SDK_ROOT" \
+                -p:AcceptAndroidSDKLicenses=true
+            fi
+          fi
+
+      - name: Publish Release APK
+        run: |
+          dotnet publish NewYearCountdownM3.csproj \
+            -f net10.0-android \
+            -c Release \
+            -p:AndroidPackageFormat=apk \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" \
+            -o ./publish
+
+      - name: Collect APK
+        run: |
+          mkdir -p ./artifact
+          find ./publish ./bin/Release/net10.0-android -name "*.apk" -type f -exec cp {} ./artifact/ \;
+          ls -lh ./artifact/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: NewYearCountdownM3-apk
+          path: ./artifact/*.apk
+          if-no-files-found: error
+          retention-days: 30
