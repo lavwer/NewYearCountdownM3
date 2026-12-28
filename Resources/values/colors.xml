@@ -1,69 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- App base fallback (Material 3 Expressive Frosty Slate, API 24-30) -->
-  <color name="bg_window">#0E202B</color>
-  <color name="surface_card">#172F3D</color>
-  <color name="surface_card_soft">#1F3D4F</color>
-  <color name="accent_primary">#7ED4FF</color>
-  <color name="accent_on_primary">#072A3C</color>
-  <color name="accent_tonal">#22475C</color>
-  <color name="accent_on_tonal">#C9EDFF</color>
-  <color name="accent_secondary">#A4F6B4</color>
-  <color name="tip_bg">#A4F6B4</color>
-  <color name="tip_text">#0D3318</color>
-  <color name="text_primary">#F0F7FB</color>
-  <color name="text_secondary">#B0C8D6</color>
-  <color name="progress_track">#224356</color>
-  <color name="progress_fill">#7ED4FF</color>
-  <color name="outline_soft">#2E5368</color>
-
-  <!-- Palette 0: Material You fallback (API 24-30) -->
-  <color name="widget_you_bg">#172F3D</color>
-  <color name="widget_you_stroke">#2E5368</color>
-  <color name="widget_you_badge_bg">#7ED4FF</color>
-  <color name="widget_you_badge_icon">#072A3C</color>
-  <color name="widget_you_text_primary">#F0F7FB</color>
-  <color name="widget_you_text_secondary">#B0C8D6</color>
-  <color name="widget_you_accent">#7ED4FF</color>
-  <color name="widget_you_pill_bg">#22475C</color>
-  <color name="widget_you_tip_bg">#22475C</color>
-  <color name="widget_you_tip_text">#D8F3FF</color>
-
-  <!-- Palette 1: Expressive Frosty Slate (from image_da1525.png) -->
-  <color name="widget_frost_bg">#142B38</color>
-  <color name="widget_frost_stroke">#2B4F63</color>
-  <color name="widget_frost_badge_bg">#7ED4FF</color>
-  <color name="widget_frost_badge_icon">#072A3C</color>
-  <color name="widget_frost_text_primary">#F2F8FC</color>
-  <color name="widget_frost_text_secondary">#A6C5D6</color>
-  <color name="widget_frost_accent">#7ED4FF</color>
-  <color name="widget_frost_pill_bg">#1F4154</color>
-  <color name="widget_frost_tip_bg">#1E3E50</color>
-  <color name="widget_frost_tip_text">#CBEFFF</color>
-
-  <!-- Palette 2: Cozy Cream & Fir (from image_da8ccc.jpg) -->
-  <color name="widget_cream_bg">#F7F4ED</color>
-  <color name="widget_cream_stroke">#D8D0C2</color>
-  <color name="widget_cream_badge_bg">#146636</color>
-  <color name="widget_cream_badge_icon">#F4F9F5</color>
-  <color name="widget_cream_text_primary">#1B241D</color>
-  <color name="widget_cream_text_secondary">#556358</color>
-  <color name="widget_cream_accent">#146636</color>
-  <color name="widget_cream_pill_bg">#FDE4DF</color>
-  <color name="widget_cream_tip_bg">#A4F6B4</color>
-  <color name="widget_cream_tip_text">#0D3318</color>
-
-  <!-- Palette 3: Mulled Wine & Cinnamon -->
-  <color name="widget_wine_bg">#2D181E</color>
-  <color name="widget_wine_stroke">#543039</color>
-  <color name="widget_wine_badge_bg">#F2B47E</color>
-  <color name="widget_wine_badge_icon">#331B07</color>
-  <color name="widget_wine_text_primary">#FFF3EB</color>
-  <color name="widget_wine_text_secondary">#DEC2B8</color>
-  <color name="widget_wine_accent">#F2B47E</color>
-  <color name="widget_wine_pill_bg">#46262E</color>
-  <color name="widget_wine_tip_bg">#46262E</color>
-  <color name="widget_wine_tip_text">#FFE2C6</color>
-
-  <color name="widget_progress_fill">#7ED4FF</color>
+  <color name="default_bg">#1A0E12</color>
+  <color name="default_accent">#E04A62</color>
+  <color name="default_text">#FCF2F4</color>
+  <color name="default_subtext">#D1AEB6</color>
+  <color name="widget_progress_fill">#F2B8C6</color>
+  <color name="wt0_dark_bg">#1A0E12</color>
+  <color name="wt0_dark_stroke">#3D2129</color>
+  <color name="wt0_dark_pill">#341C23</color>
+  <color name="wt0_light_bg">#FCF2F4</color>
+  <color name="wt0_light_stroke">#E6C7CF</color>
+  <color name="wt0_light_pill">#F2D5DC</color>
+  <color name="wt1_dark_bg">#0E1A14</color>
+  <color name="wt1_dark_stroke">#213D2E</color>
+  <color name="wt1_dark_pill">#193024</color>
+  <color name="wt1_light_bg">#F1FAF4</color>
+  <color name="wt1_light_stroke">#C2E3CE</color>
+  <color name="wt1_light_pill">#D3EFE0</color>
+  <color name="wt2_dark_bg">#0E171E</color>
+  <color name="wt2_dark_stroke">#213847</color>
+  <color name="wt2_dark_pill">#192C38</color>
+  <color name="wt2_light_bg">#F0F7FC</color>
+  <color name="wt2_light_stroke">#C0DCEB</color>
+  <color name="wt2_light_pill">#D1E8F5</color>
+  <color name="wt3_dark_bg">#16101E</color>
+  <color name="wt3_dark_stroke">#35264A</color>
+  <color name="wt3_dark_pill">#2A1D3B</color>
+  <color name="wt3_light_bg">#F6F2FC</color>
+  <color name="wt3_light_stroke">#D6C4EE</color>
+  <color name="wt3_light_pill">#E6D9F7</color>
+  <color name="wt4_dark_bg">#141517</color>
+  <color name="wt4_dark_stroke">#32353B</color>
+  <color name="wt4_dark_pill">#26282E</color>
+  <color name="wt4_light_bg">#F4F5F7</color>
+  <color name="wt4_light_stroke">#D4D7DE</color>
+  <color name="wt4_light_pill">#E4E6EB</color>
 </resources>

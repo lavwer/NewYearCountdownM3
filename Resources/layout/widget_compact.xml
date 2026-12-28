@@ -3,9 +3,9 @@
     android:id="@+id/widgetCompactRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_widget_you">
+    android:background="@drawable/bg_widget_t0_dark">
 
-  <!-- Native RemoteViews-safe falling snow layer -->
+  <!-- RemoteViews-safe falling snow overlay -->
   <ProgressBar
       android:id="@+id/widgetCompactSnowAnim"
       android:layout_width="match_parent"
@@ -13,25 +13,30 @@
       android:indeterminate="true"
       android:indeterminateOnly="true"
       android:indeterminateDrawable="@drawable/anim_widget_snow"
-      android:alpha="0.9" />
+      android:alpha="0.85" />
 
   <FrameLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:padding="14dp">
+      android:padding="12dp">
 
-    <!-- Top-left Expressive icon badge (like image_da1525.png) -->
+    <!-- Top-left cookie icon badge -->
     <FrameLayout
-        android:id="@+id/widgetCompactBadge"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_gravity="top|start"
-        android:background="@drawable/bg_badge_you">
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_gravity="top|start">
+
+      <ImageView
+          android:id="@+id/widgetCompactBadgeBg"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:contentDescription="Бейдж"
+          android:src="@drawable/bg_widget_cookie" />
 
       <ImageView
           android:id="@+id/widgetCompactTree"
-          android:layout_width="18dp"
-          android:layout_height="18dp"
+          android:layout_width="17dp"
+          android:layout_height="17dp"
           android:layout_gravity="center"
           android:contentDescription="Ёлочка"
           android:src="@drawable/ic_tree" />
@@ -39,14 +44,14 @@
 
     <ImageView
         android:id="@+id/widgetCompactSnowTop"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
         android:layout_gravity="top|end"
         android:alpha="0.85"
         android:contentDescription="Снежинка"
         android:src="@drawable/ic_snowflake" />
 
-    <!-- Center countdown -->
+    <!-- Center hero countdown -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -61,7 +66,7 @@
           android:layout_height="wrap_content"
           android:includeFontPadding="false"
           android:text="0"
-          android:textColor="@color/widget_you_text_primary"
+          android:textColor="@color/default_text"
           android:textSize="40sp"
           android:textStyle="bold" />
 
@@ -72,23 +77,23 @@
           android:gravity="center"
           android:maxLines="2"
           android:text="дней до Нового года"
-          android:textColor="@color/widget_you_text_secondary"
+          android:textColor="@color/default_subtext"
           android:textSize="11sp" />
     </LinearLayout>
 
-    <!-- Bottom pill year badge -->
+    <!-- Bottom year pill -->
     <TextView
         android:id="@+id/widgetCompactYear"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:background="@drawable/bg_pill_you"
+        android:background="@drawable/bg_wpill_t0_dark"
         android:paddingLeft="12dp"
         android:paddingRight="12dp"
         android:paddingTop="3dp"
         android:paddingBottom="3dp"
         android:text="2027"
-        android:textColor="@color/widget_you_accent"
+        android:textColor="@color/default_accent"
         android:textSize="11sp"
         android:textStyle="bold" />
 

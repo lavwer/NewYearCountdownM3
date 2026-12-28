@@ -3,9 +3,9 @@
     android:id="@+id/widgetWideRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_widget_you">
+    android:background="@drawable/bg_widget_t0_dark">
 
-  <!-- Native RemoteViews-safe falling snow layer -->
+  <!-- RemoteViews-safe falling snow overlay -->
   <ProgressBar
       android:id="@+id/widgetWideSnowAnim"
       android:layout_width="match_parent"
@@ -13,7 +13,7 @@
       android:indeterminate="true"
       android:indeterminateOnly="true"
       android:indeterminateDrawable="@drawable/anim_widget_snow"
-      android:alpha="0.9" />
+      android:alpha="0.85" />
 
   <LinearLayout
       android:layout_width="match_parent"
@@ -25,7 +25,7 @@
       android:paddingTop="12dp"
       android:paddingBottom="12dp">
 
-    <!-- Header row: Expressive square icon badge + title + refresh pill -->
+    <!-- Header: cookie badge + title + refresh diamond -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -33,15 +33,20 @@
         android:orientation="horizontal">
 
       <FrameLayout
-          android:id="@+id/widgetWideBadge"
-          android:layout_width="34dp"
-          android:layout_height="34dp"
-          android:background="@drawable/bg_badge_you">
+          android:layout_width="36dp"
+          android:layout_height="36dp">
+
+        <ImageView
+            android:id="@+id/widgetWideBadgeBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Бейдж"
+            android:src="@drawable/bg_widget_cookie" />
 
         <ImageView
             android:id="@+id/widgetWideIcon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:layout_gravity="center"
             android:contentDescription="Ёлочка"
             android:src="@drawable/ic_tree" />
@@ -61,7 +66,7 @@
             android:ellipsize="end"
             android:singleLine="true"
             android:text="До Нового 2027 года"
-            android:textColor="@color/widget_you_text_primary"
+            android:textColor="@color/default_text"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -71,14 +76,14 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:text="Прогресс года: 0%"
-            android:textColor="@color/widget_you_text_secondary"
+            android:textColor="@color/default_subtext"
             android:textSize="10sp" />
       </LinearLayout>
 
       <ImageView
           android:id="@+id/widgetWideSnow"
-          android:layout_width="18dp"
-          android:layout_height="18dp"
+          android:layout_width="16dp"
+          android:layout_height="16dp"
           android:layout_marginEnd="6dp"
           android:alpha="0.85"
           android:contentDescription="Снежинка"
@@ -86,21 +91,27 @@
 
       <FrameLayout
           android:id="@+id/widgetWideRefreshWrap"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
-          android:background="@drawable/bg_pill_you">
+          android:layout_width="32dp"
+          android:layout_height="32dp">
+
+        <ImageView
+            android:id="@+id/widgetWideRefreshBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Обновить фон"
+            android:src="@drawable/bg_widget_diamond" />
 
         <ImageView
             android:id="@+id/widgetWideRefresh"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
             android:layout_gravity="center"
             android:contentDescription="Обновить"
             android:src="@drawable/ic_refresh" />
       </FrameLayout>
     </LinearLayout>
 
-    <!-- Countdown digits row -->
+    <!-- Countdown digits -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -121,7 +132,7 @@
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
             android:text="0"
-            android:textColor="@color/widget_you_text_primary"
+            android:textColor="@color/default_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -130,7 +141,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="дней"
-            android:textColor="@color/widget_you_text_secondary"
+            android:textColor="@color/default_subtext"
             android:textSize="10sp" />
       </LinearLayout>
 
@@ -147,7 +158,7 @@
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
             android:text="00"
-            android:textColor="@color/widget_you_text_primary"
+            android:textColor="@color/default_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -156,7 +167,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="часов"
-            android:textColor="@color/widget_you_text_secondary"
+            android:textColor="@color/default_subtext"
             android:textSize="10sp" />
       </LinearLayout>
 
@@ -173,7 +184,7 @@
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
             android:text="00"
-            android:textColor="@color/widget_you_text_primary"
+            android:textColor="@color/default_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -182,29 +193,29 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="минут"
-            android:textColor="@color/widget_you_text_secondary"
+            android:textColor="@color/default_subtext"
             android:textSize="10sp" />
       </LinearLayout>
     </LinearLayout>
 
-    <!-- Thick Expressive year progress bar (inspired by image_da1525.png) -->
+    <!-- Thick rounded progress bar -->
     <ProgressBar
         android:id="@+id/widgetWideProgress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="14dp"
+        android:layout_height="12dp"
         android:layout_marginTop="8dp"
         android:max="1000"
         android:progress="0"
         android:progressDrawable="@drawable/bg_progress_widget" />
 
-    <!-- Bottom cozy tip pill card with sparkles (inspired by image_da8ccc.jpg) -->
+    <!-- Bottom tip pill with sparkle icon -->
     <LinearLayout
         android:id="@+id/widgetWideTipCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:background="@drawable/bg_tip_you"
+        android:background="@drawable/bg_wpill_t0_dark"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="10dp"
@@ -228,7 +239,7 @@
           android:ellipsize="end"
           android:singleLine="true"
           android:text="Скоро мандарины и огоньки"
-          android:textColor="@color/widget_you_tip_text"
+          android:textColor="@color/default_text"
           android:textSize="10sp"
           android:textStyle="bold" />
     </LinearLayout>

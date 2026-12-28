@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationId>com.cozywinter.newyearcountdown</ApplicationId>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationDisplayVersion>3.0.0</ApplicationDisplayVersion>
     <ApplicationTitle>Новый год</ApplicationTitle>
     <RootNamespace>NewYearCountdownM3</RootNamespace>
     <AssemblyName>NewYearCountdownM3</AssemblyName>

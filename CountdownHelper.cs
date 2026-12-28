@@ -8,6 +8,7 @@ internal readonly record struct CountdownSnapshot(
     int Hours,
     int Minutes,
     int Seconds,
+    float ProgressRatio,
     int ProgressPermille,
     double ProgressPercent,
     string Headline,
@@ -36,6 +37,7 @@ internal static class CountdownHelper
         double elapsedYearSeconds = Math.Clamp((now - yearStart).TotalSeconds, 0, totalYearSeconds);
         double ratio = totalYearSeconds > 0 ? elapsedYearSeconds / totalYearSeconds : 0;
 
+        float ratioF = isNewYearDay ? 1f : (float)Math.Clamp(ratio, 0.0, 1.0);
         int progressPermille = isNewYearDay ? 1000 : (int)Math.Round(ratio * 1000.0);
         double progressPercent = isNewYearDay ? 100.0 : ratio * 100.0;
 
@@ -61,6 +63,7 @@ internal static class CountdownHelper
             Hours: remaining.Hours,
             Minutes: remaining.Minutes,
             Seconds: remaining.Seconds,
+            ProgressRatio: ratioF,
             ProgressPermille: Math.Clamp(progressPermille, 0, 1000),
             ProgressPercent: Math.Clamp(progressPercent, 0.0, 100.0),
             Headline: headline,

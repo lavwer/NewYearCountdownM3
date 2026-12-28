@@ -6,7 +6,7 @@
       android:left="13dp"
       android:top="100dp">
     <shape android:shape="oval">
-      <solid android:color="#7AFFFFFF" />
+      <solid android:color="#70FFFFFF" />
     </shape>
   </item>
   <item
@@ -15,7 +15,7 @@
       android:left="57dp"
       android:top="0dp">
     <shape android:shape="oval">
-      <solid android:color="#5AFFFFFF" />
+      <solid android:color="#55FFFFFF" />
     </shape>
   </item>
   <item
@@ -24,7 +24,7 @@
       android:left="102dp"
       android:top="104dp">
     <shape android:shape="oval">
-      <solid android:color="#6EFFFFFF" />
+      <solid android:color="#68FFFFFF" />
     </shape>
   </item>
   <item
@@ -33,7 +33,7 @@
       android:left="141dp"
       android:top="14dp">
     <shape android:shape="oval">
-      <solid android:color="#55FFFFFF" />
+      <solid android:color="#50FFFFFF" />
     </shape>
   </item>
   <item
@@ -42,7 +42,7 @@
       android:left="192dp"
       android:top="106dp">
     <shape android:shape="oval">
-      <solid android:color="#78FFFFFF" />
+      <solid android:color="#70FFFFFF" />
     </shape>
   </item>
   <item
@@ -51,7 +51,7 @@
       android:left="239dp"
       android:top="6dp">
     <shape android:shape="oval">
-      <solid android:color="#5EFFFFFF" />
+      <solid android:color="#55FFFFFF" />
     </shape>
   </item>
   <item
@@ -60,7 +60,7 @@
       android:left="280dp"
       android:top="102dp">
     <shape android:shape="oval">
-      <solid android:color="#6AFFFFFF" />
+      <solid android:color="#64FFFFFF" />
     </shape>
   </item>
   <item
@@ -69,7 +69,7 @@
       android:left="41dp"
       android:top="32dp">
     <shape android:shape="oval">
-      <solid android:color="#4FFFFFFF" />
+      <solid android:color="#4AFFFFFF" />
     </shape>
   </item>
   <item
@@ -78,7 +78,7 @@
       android:left="124dp"
       android:top="42dp">
     <shape android:shape="oval">
-      <solid android:color="#64FFFFFF" />
+      <solid android:color="#60FFFFFF" />
     </shape>
   </item>
   <item
@@ -87,7 +87,7 @@
       android:left="212dp"
       android:top="34dp">
     <shape android:shape="oval">
-      <solid android:color="#55FFFFFF" />
+      <solid android:color="#50FFFFFF" />
     </shape>
   </item>
   <item
@@ -96,7 +96,7 @@
       android:left="269dp"
       android:top="48dp">
     <shape android:shape="oval">
-      <solid android:color="#60FFFFFF" />
+      <solid android:color="#5CFFFFFF" />
     </shape>
   </item>
   <item
@@ -105,7 +105,7 @@
       android:left="76dp"
       android:top="66dp">
     <shape android:shape="oval">
-      <solid android:color="#4AFFFFFF" />
+      <solid android:color="#45FFFFFF" />
     </shape>
   </item>
 </layer-list>
